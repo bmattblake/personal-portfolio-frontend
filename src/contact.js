@@ -1,6 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
         e.preventDefault();
+
+        if (!document.getElementById('email').value.includes(".")) {
+            alert("Invalid email address. It must include a \".\"")
+            return
+        }
         
         const formData = {
             name: document.getElementById('name').value,
@@ -18,13 +23,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 body: JSON.stringify(formData)
             });
-            
+            console.log(response.text)
             if (response.ok) {
                 alert('Message sent successfully!');
                 document.getElementById('contactForm').reset();
-            } 
-            else if (response.text == "Unprocessable Content: invalid email") {
-                alert("Invalid email address. It must include a \".\"")
             } else {
                 alert('Failed to send message. Please try again.');
             }
