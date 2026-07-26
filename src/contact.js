@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
             name: document.getElementById('name').value,
             email: document.getElementById('email').value,
             subject: document.getElementById('subject').value,
-            body: document.getElementById('message').value
+            body: document.getElementById('message').value,
+            answer: "don't spam my API"
         };
         
         try {
