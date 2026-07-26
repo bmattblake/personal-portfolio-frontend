@@ -22,6 +22,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 alert('Message sent successfully!');
                 document.getElementById('contactForm').reset();
+            } 
+            else if (response.text == "Unprocessable Content: invalid email") {
+                alert("Invalid email address. It must include a \".\"")
             } else {
                 alert('Failed to send message. Please try again.');
             }
