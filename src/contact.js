@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         
-        // enterprise.js exposes the API under grecaptcha.enterprise
-        const captchaResponse = grecaptcha.enterprise.getResponse();
+        // api.js exposes the API on grecaptcha
+        const captchaResponse = grecaptcha.getResponse();
 
         if (!captchaResponse) {
             alert("Please complete the CAPTCHA.");
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         
         try {
-            const response = await fetch('https://api.blake-tech.com/email', {
+            const response = await fetch('http://localhost:7071/email', { // https://api.blake-tech.com
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 alert('Message sent successfully!');
                 document.getElementById('contactForm').reset();
-                grecaptcha.enterprise.reset();
+                grecaptcha.reset();
             // triggers when server sends back a response code other than 200.
             } else {
                 alert('Failed to send message. Please try again.');
