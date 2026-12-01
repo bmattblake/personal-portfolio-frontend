@@ -2,17 +2,32 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
         e.preventDefault();
 
+        // email validation
         if (!document.getElementById('email').value.includes(".")) {
             alert("Invalid email address. It must include a \".\"")
             return
         }
+
+        if (!document.getElementById('email').value.includes("@")) {
+            alert("Invalid email address. It must include a \"@\"")
+            return
+        }
+
         
+        // enterprise.js exposes the API under grecaptcha.enterprise
+        const captchaResponse = grecaptcha.enterprise.getResponse();
+
+        if (!captchaResponse) {
+            alert("Please complete the CAPTCHA.");
+            throw new Error("CAPTCHA not completed");
+        }
         const formData = {
             name: document.getElementById('name').value,
             email: document.getElementById('email').value,
             subject: document.getElementById('subject').value,
             body: document.getElementById('message').value,
-            answer: "don't spam my API"
+            answer: "don't spam my API",
+            captchaToken: captchaResponse
         };
         
         try {
@@ -27,9 +42,12 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 alert('Message sent successfully!');
                 document.getElementById('contactForm').reset();
+                grecaptcha.enterprise.reset();
+            // triggers when server sends back a response code other than 200.
             } else {
                 alert('Failed to send message. Please try again.');
             }
+        // Catch-all error. Read console output for details.
         } catch (error) {
             console.error('Error:', error);
             alert('An error occurred. Please try again.');
