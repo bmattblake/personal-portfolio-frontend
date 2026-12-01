@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         
         try {
-            const response = await fetch('http://localhost:7071/email', { // https://api.blake-tech.com
+            const response = await fetch('https://api.blake-tech.com', { // https://api.blake-tech.com
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
