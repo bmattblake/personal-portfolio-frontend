@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // triggers when server sends back a response code other than 200.
             } else {
                 alert('Failed to send message. Please try again.');
-                console.log(response)
+                console.error(`Error ${response.status}: ${data.message || response.statusText}`);
             }
         // Catch-all error. Read console output for details.
         } catch (error) {
