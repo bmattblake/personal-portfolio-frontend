@@ -31,14 +31,15 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         
         try {
-            const response = await fetch('https://api.blake-tech.com', { // https://api.blake-tech.com
+            const response = await fetch('https://api.blake-tech.com/email', { // https://api.blake-tech.com/email
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(formData)
             });
-            console.log(response.text)
+            const data = await response.text()
+            console.log(data)
             if (response.ok) {
                 alert('Message sent successfully!');
                 document.getElementById('contactForm').reset();
