@@ -1,0 +1,25 @@
+---
+import { site } from "../data/site";
+import Timeline from "./Timeline.astro";
+---
+<section class="mx-auto max-w-[1100px] px-6 pb-16 pt-10 md:px-10 md:pb-20 md:pt-20">
+  <h1 class="text-[1.05rem] font-semibold">
+    {site.name}
+    <span class="mt-0.5 block font-normal text-slate">{site.role}</span>
+  </h1>
+  <p class="mt-8 max-w-[20ch] text-[clamp(2.3rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-balance">
+    {site.headline}
+  </p>
+  <p class="mt-6 max-w-[58ch] text-[1.1rem] text-slate">
+    {site.summary} GISP and Security+ certified, based in the {site.location} area.
+  </p>
+  <Timeline />
+  <div class="mt-10 flex flex-wrap items-center gap-3">
+    <a href="#contact" class="rounded-md bg-ink px-5 py-2.5 text-[0.95rem] font-semibold text-paper transition-colors hover:bg-[#2c3a4c]">Get in touch</a>
+    <a href="#experience" class="rounded-md border border-rule px-5 py-2.5 text-[0.95rem] transition-colors hover:border-ink">See experience</a>
+    <span class="ml-auto flex gap-5 text-[0.95rem] text-slate max-sm:ml-0 max-sm:w-full max-sm:pt-2">
+      <a href={site.linkedin} class="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink">LinkedIn</a>
+      <a href={site.github} class="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink">GitHub</a>
+    </span>
+  </div>
+</section>

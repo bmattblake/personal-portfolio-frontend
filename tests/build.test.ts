@@ -1,0 +1,35 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+
+// Run after `astro build`; reads the generated home page.
+let html = "";
+beforeAll(() => {
+  if (!existsSync("dist/index.html")) throw new Error("dist/index.html missing: run `npm run build` first");
+  html = readFileSync("dist/index.html", "utf8");
+});
+
+describe("built home page", () => {
+  it("leads with the headline", () => {
+    expect(html).toContain("Most activity is normal. My job is the rest.");
+  });
+  it("links the pcap card to the right repo", () => {
+    expect(html).toContain('href="https://github.com/bmattblake/IQ-PCAP-Analyzer"');
+  });
+  it("ships without Bootstrap or alert()", () => {
+    expect(html.toLowerCase()).not.toContain("bootstrap");
+    expect(html).not.toContain("alert(");
+  });
+  it("flags exactly one timeline bar", () => {
+    expect(html.match(/data-flagged/g)).toHaveLength(1);
+  });
+  it("has a skip link to the main content", () => {
+    expect(html).toMatch(/href="#main"/);
+    expect(html).toMatch(/id="main"/);
+  });
+  it("has every section the nav points to", () => {
+    for (const id of ["about", "experience", "projects", "contact"]) expect(html).toContain(`id="${id}"`);
+  });
+  it("shows the three results", () => {
+    for (const v of ["40%", "50%", "38,000+"]) expect(html).toContain(v);
+  });
+});
