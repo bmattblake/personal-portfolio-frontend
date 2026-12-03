@@ -20,7 +20,7 @@ describe("built home page", () => {
     expect(html).not.toContain("alert(");
   });
   it("flags exactly one timeline bar", () => {
-    expect(html.match(/data-flagged/g)).toHaveLength(1);
+    expect(html.match(/<span[^>]*\bdata-flagged/g)).toHaveLength(1);
   });
   it("has a skip link to the main content", () => {
     expect(html).toMatch(/href="#main"/);
