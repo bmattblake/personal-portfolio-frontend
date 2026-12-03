@@ -13,6 +13,7 @@ export const site = {
   email: "matthew.blake@blake-tech.com",
   linkedin: "https://www.linkedin.com/in/m-blake",
   github: "https://github.com/bmattblake",
+  recaptchaSiteKey: "6LcuPjwuAAAAAF2qzfvtTI-vgfbGPfQJFqY1UEx9",
   openTo: ["Insider threat", "Threat detection", "Security engineering"],
   clearance: "Willing to obtain a security clearance.",
   stats: [
