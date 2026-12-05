@@ -40,10 +40,14 @@ describe("site content", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
   it("lists both certifications", () => {
-    expect(credentials.certs.map((c) => c.title)).toEqual(expect.arrayContaining(["GISP", "Security+"]));
+    expect(credentials.certs.map((c) => c.title)).toEqual(expect.arrayContaining(["GIAC Information Security Professional (GISP)", "Security+"]));
+  });
+  it("titles each certification by name with its issuer as the detail", () => {
+    expect(credentials.certs[0]).toEqual({ title: "GIAC Information Security Professional (GISP)", detail: "GIAC" });
   });
   it("gives every credential the same title-and-detail shape", () => {
-    for (const group of [credentials.certs, credentials.education, credentials.honors]) {
+    expect(Object.keys(credentials)).toEqual(["certs", "education"]);
+    for (const group of [credentials.certs, credentials.education]) {
       for (const item of group) {
         expect(item.title.length).toBeGreaterThan(0);
         expect(item.detail.length).toBeGreaterThan(0);
