@@ -39,11 +39,12 @@ describe("site content", () => {
     const ids = projects.flatMap((p) => [...p.art.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
     expect(new Set(ids).size).toBe(ids.length);
   });
-  it("lists both certifications", () => {
-    expect(credentials.certs.map((c) => c.title)).toEqual(expect.arrayContaining(["GIAC Information Security Professional (GISP)", "Security+"]));
-  });
-  it("titles each certification by name with its issuer as the detail", () => {
-    expect(credentials.certs[0]).toEqual({ title: "GIAC Information Security Professional (GISP)", detail: "GIAC" });
+  it("pairs each certification name with its verification link", () => {
+    expect(credentials.certs.map((c) => [c.title, c.url])).toEqual([
+      ["GIAC Information Security Professional (GISP)", "https://www.credly.com/badges/5053a174-ecc5-49a0-96e5-7c37a1349da3/public_url"],
+      ["CompTIA Security+", "https://www.credly.com/badges/9bed18a5-8d53-4b4d-af37-3f533eea20ad/public_url"],
+      ["Google Cloud Essentials (Badge)", "https://www.skills.google/public_profiles/90e22f31-1c63-453f-ab95-7e33d6e0bd1a/badges/1611953"],
+    ]);
   });
   it("gives every credential the same title-and-detail shape", () => {
     expect(Object.keys(credentials)).toEqual(["certs", "education"]);

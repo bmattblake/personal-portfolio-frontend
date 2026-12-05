@@ -41,6 +41,11 @@ describe("built home page", () => {
     expect(section).not.toContain("Honors and leadership");
     expect(section.match(/data-credential/g)).toHaveLength(5);
   });
+  it("links each certification to its public verification page", () => {
+    const section = html.slice(html.indexOf('id="credentials"'), html.indexOf('id="contact"'));
+    expect(section.match(/href="https:\/\/www\.credly\.com\/badges\/[^"]+"/g)).toHaveLength(2);
+    expect(section).toContain('href="https://www.skills.google/public_profiles/90e22f31-1c63-453f-ab95-7e33d6e0bd1a/badges/1611953"');
+  });
   it("shows the three results", () => {
     for (const v of ["40%", "50%", "38,000+"]) expect(html).toContain(v);
   });
