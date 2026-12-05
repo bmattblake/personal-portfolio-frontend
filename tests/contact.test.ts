@@ -10,7 +10,6 @@ describe("buildPayload", () => {
       email: "ada@example.com",
       subject: "Role",
       body: "Hello",
-      answer: "don't spam my API",
       captchaToken: "tok",
     });
   });
