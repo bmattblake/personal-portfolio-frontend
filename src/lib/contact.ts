@@ -13,7 +13,6 @@ export interface ContactPayload {
   email: string;
   subject: string;
   body: string;
-  answer: "don't spam my API";
   captchaToken: string;
 }
 
@@ -25,7 +24,6 @@ export function buildPayload(f: ContactFields, captchaToken: string): ContactPay
     email: f.email,
     subject: f.subject,
     body: f.message,
-    answer: "don't spam my API",
     captchaToken,
   };
 }
