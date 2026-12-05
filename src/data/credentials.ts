@@ -1,12 +1,21 @@
-export const credentials = {
-  certs: ["GIAC Information Security Professional (GISP)", "CompTIA Security+", "Google Cloud Essentials"],
+export interface Credential {
+  title: string;
+  detail: string;
+}
+
+export const credentials: { certs: Credential[]; education: Credential[]; honors: Credential[] } = {
+  certs: [
+    { title: "GISP", detail: "GIAC Information Security Professional" },
+    { title: "Security+", detail: "CompTIA" },
+    { title: "Google Cloud Essentials", detail: "Google Cloud" },
+  ],
   education: [
-    { school: "Penn State University", degree: "B.S. Cybersecurity Analytics and Operations", year: "2024" },
-    { school: "Prince George's Community College", degree: "A.A.S. Information Technology", year: "2021" },
+    { title: "B.S. Cybersecurity Analytics and Operations", detail: "Penn State University, 2024" },
+    { title: "A.A.S. Information Technology", detail: "Prince George's Community College, 2021" },
   ],
   honors: [
-    "Cybersecurity Analytics and Operations Leadership Award",
-    "Dean's List, Fall 2023 and Spring 2024",
-    "President, Berks Technology Club (2022–2024)",
+    { title: "Leadership Award", detail: "Cybersecurity Analytics and Operations" },
+    { title: "Dean's List", detail: "Fall 2023 and Spring 2024" },
+    { title: "President, Berks Technology Club", detail: "2022–2024" },
   ],
 };

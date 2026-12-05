@@ -34,6 +34,11 @@ describe("built home page", () => {
     expect(projectsHtml.match(/<svg[^>]*role="img"/g)).toHaveLength(4);
     expect(projectsHtml).not.toMatch(/\.(png|webp|jpg)/);
   });
+  it("lays credentials out on shared rows so the columns line up", () => {
+    const section = html.slice(html.indexOf('id="credentials"'), html.indexOf('id="contact"'));
+    expect(section).toContain("md:grid-flow-col");
+    expect(section.match(/data-credential/g)).toHaveLength(8);
+  });
   it("shows the three results", () => {
     for (const v of ["40%", "50%", "38,000+"]) expect(html).toContain(v);
   });
