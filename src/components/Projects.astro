@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { projects } from "../data/projects";
 ---
 <section id="projects" class="border-t border-rule">
@@ -9,7 +8,7 @@ import { projects } from "../data/projects";
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       {projects.map((p) => (
         <article class="group flex flex-col overflow-hidden rounded-[10px] border border-rule bg-white">
-          <Image src={p.image} alt={p.alt} widths={[480, 720, 1040]} sizes="(min-width: 768px) 520px, 100vw" class="aspect-[16/9] w-full border-b border-rule object-cover object-top" />
+          <div class="art border-b border-rule" set:html={p.art} />
           <div class="flex flex-1 flex-col p-6">
             <h3 class="font-semibold">{p.title}</h3>
             <p class="mt-2 flex-1 text-slate">{p.blurb}</p>
@@ -22,3 +21,12 @@ import { projects } from "../data/projects";
     </div>
   </div>
 </section>
+
+<style>
+  .art :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+</style>

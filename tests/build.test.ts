@@ -29,6 +29,11 @@ describe("built home page", () => {
   it("has every section the nav points to", () => {
     for (const id of ["about", "experience", "projects", "contact"]) expect(html).toContain(`id="${id}"`);
   });
+  it("inlines the four project illustrations instead of screenshots", () => {
+    const projectsHtml = html.slice(html.indexOf('id="projects"'), html.indexOf('id="credentials"'));
+    expect(projectsHtml.match(/<svg[^>]*role="img"/g)).toHaveLength(4);
+    expect(projectsHtml).not.toMatch(/\.(png|webp|jpg)/);
+  });
   it("shows the three results", () => {
     for (const v of ["40%", "50%", "38,000+"]) expect(html).toContain(v);
   });

@@ -29,6 +29,16 @@ describe("site content", () => {
   it("uses the current LinkedIn URL", () => {
     expect(site.linkedin).toBe("https://www.linkedin.com/in/m-blake");
   });
+  it("gives every project an inline SVG illustration", () => {
+    for (const p of projects) {
+      expect(p.art.trimStart().startsWith("<svg")).toBe(true);
+      expect(p.art).toContain('role="img"');
+    }
+  });
+  it("keeps SVG ids unique across all illustrations on the page", () => {
+    const ids = projects.flatMap((p) => [...p.art.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
   it("lists both certifications", () => {
     expect(credentials.certs).toEqual(expect.arrayContaining(["GIAC Information Security Professional (GISP)", "CompTIA Security+"]));
   });
