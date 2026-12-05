@@ -1,0 +1,18 @@
+---
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
+---
+<header class="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-5 md:px-10">
+  <a href="/" class="flex h-9 w-9 items-center justify-center rounded-md border border-ink text-[0.8rem] font-semibold tracking-tight" aria-label="Matthew Blake, home">MB</a>
+  <nav aria-label="Sections">
+    <ul class="flex gap-5 text-[0.9rem] text-slate sm:gap-7">
+      {links.map((l) => (
+        <li class={l.href === "#about" ? "max-sm:hidden" : ""}><a href={l.href} class="transition-colors hover:text-ink">{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

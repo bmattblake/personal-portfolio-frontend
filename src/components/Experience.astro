@@ -1,0 +1,45 @@
+---
+import { experience } from "../data/experience";
+---
+<section id="experience" class="border-t border-rule">
+  <div class="mx-auto max-w-[1100px] px-6 py-16 md:px-10 md:py-24">
+    <h2 class="text-[1.6rem] font-semibold tracking-[-0.01em]">Experience</h2>
+    <ol class="mt-10">
+      {experience.map((r, i) => (
+        <li class="relative grid gap-1 pb-12 pl-8 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 md:pl-0">
+          <p class="text-[0.9rem] tabular-nums text-slate md:pt-0.5 md:text-right">{r.start} – {r.end}</p>
+          <div class="relative md:pl-10">
+            <span
+              class:list={[
+                "absolute top-2 h-2.5 w-2.5 rounded-full border-2 border-ink -left-[calc(2rem-0.06rem)] md:left-[-0.31rem]",
+                i === 0 ? "bg-ink" : "bg-paper",
+              ]}
+              aria-hidden="true"
+            ></span>
+            <h3 class="font-semibold">{r.title}</h3>
+            <p class="text-slate">{r.company}</p>
+            <ul class="mt-3 max-w-[68ch] list-disc space-y-1.5 pl-5 marker:text-rule">
+              {r.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { position: relative; }
+  ol > li::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: -0.6rem;
+    left: 0.3rem;
+    border-left: 1px solid var(--color-rule);
+  }
+  ol > li:last-child::before { display: none; }
+  @media (min-width: 48rem) {
+    ol > li::before { left: calc(11rem + 2.5rem); }
+  }
+</style>

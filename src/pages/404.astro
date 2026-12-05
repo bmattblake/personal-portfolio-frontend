@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+---
+<Base title="Page not found | Matthew Blake" description="This page doesn't exist.">
+  <Header />
+  <main id="main" class="mx-auto max-w-[1100px] px-6 py-24 md:px-10 md:py-32">
+    <p class="text-[0.95rem] text-signal-ink">404</p>
+    <h1 class="mt-3 text-[clamp(2rem,5vw,3rem)] font-semibold leading-tight tracking-[-0.02em]">This page doesn't exist.</h1>
+    <p class="mt-4 max-w-[50ch] text-slate">The link may be old, or the address may have a typo.</p>
+    <a href="/" class="mt-8 inline-block rounded-md bg-ink px-5 py-2.5 font-semibold text-paper hover:bg-[#2c3a4c]">Go to the home page</a>
+  </main>
+</Base>

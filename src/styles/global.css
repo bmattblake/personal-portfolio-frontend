@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+
+@theme {
+  --color-paper: #f7f8fa;
+  --color-ink: #1b2430;
+  --color-slate: #5b6675;
+  --color-rule: #c4cbd4;
+  --color-signal: #d7263d;
+  --color-signal-ink: #b3192c;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); scroll-behavior: smooth; }
+  body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
